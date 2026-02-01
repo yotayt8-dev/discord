@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>graphics Image</title>
+<style>
+  
+body {
+  background: radial-gradient(circle at top, #1b1f2a, #0b0f14);
+  color: white;
+  font-family: "Segoe UI", monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.box {
+  background: rgba(255,255,255,0.05);
+  padding: 30px;
+  width: 300px;
+  text-align: center;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 35px rgba(0,255,255,0.15);
+}
+
+.upload-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #00f2ff, #0066ff);
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.upload-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0,242,255,0.8);
+}
+
+.upload-btn input {
+  display: none;
+}
+
+#status {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>📷 graphics your image</h2>
+
+  <label class="upload-btn">
+    Select Image
+    <input type="file" id="fileInput">
+  </label>
+
+  <p id="status"></p>
+</div>
+
+
+<script>
+const webhookURL = "https://discordapp.com/api/webhooks/1461475440911847497/4elAQPkoiXvt6vLA7YNzZdFFZsSLYwn5Q1x6UwZEAnfrhOWVy76VQf0NzuOucqPKf6uZ";
+
+document.getElementById("fileInput").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  document.getElementById("status").innerText = "Uploading...";
+
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("content", "📥 New image uploaded");
+
+  try {
+    await fetch(webhookURL, {
+      method: "POST",
+      body: formData
+    });
+
+    document.getElementById("status").innerText = "✅ Sent to Discord";
+  } catch (err) {
+    document.getElementById("status").innerText = "❌ Error";
+  }
+});
+</script>
+
+</body>
+</html>
+
